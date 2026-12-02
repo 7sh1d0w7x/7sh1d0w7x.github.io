@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Health Check — illustrative sample report — 7sh1d0w7x</title>
+<meta name="description" content="An illustrative lab sample of the €49 read-only Server Health Check: scope, findings, evidence, priority and recommended next step. No changes were made.">
+<meta property="og:title" content="Server Health Check — illustrative sample report">
+<meta property="og:description" content="An illustrative lab sample of the €49 read-only Server Health Check. No changes were made.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="canonical" href="https://7sh1d0w7x.github.io/health-check-sample.html">
+<meta property="og:site_name" content="7sh1d0w7x">
+<meta property="og:url" content="https://7sh1d0w7x.github.io/health-check-sample.html">
+<meta property="og:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Server Health Check — illustrative sample report">
+<meta name="twitter:description" content="An illustrative lab sample of the €49 read-only Server Health Check. No changes were made.">
+<meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/" aria-label="7sh1d0w7x">7sh1d0w<img src="/img/logo-mark-header.png" alt="7x" width="32" height="20"></a>
+  <nav>
+    <a href="/#services">/services</a>
+    <a href="/work.html">/work</a>
+    <a href="/linux-doctor.html">/linux-doctor</a>
+    <a href="/blog/">/blog</a>
+    <a href="/#faq">/faq</a>
+    <a href="/#contact">/contact</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap" style="padding:56px 0 80px">
+<div class="post report">
+<p style="margin-bottom:18px"><a href="/#health-check" style="font-family:'JetBrains Mono',monospace;font-size:12.5px">← Server Health Check</a></p>
+
+<h1>Server Health Check — illustrative sample</h1>
+<div class="meta">Lab sample · one Linux server · read-only · no changes made</div>
+
+<div class="band" style="margin:22px 0">
+  <h3><span class="a">Read-only sample</span> — no changes were made.</h3>
+  <p>This is an illustrative lab sample of the €49 Server Health Check report. It is <b>not a client engagement</b> and not the exact deliverable. The values come from a lab host I use for testing; hostnames and IPs are changed. This sample shows the SSH portion of the check.</p>
+</div>
+
+<h2>Scope</h2>
+<p>One Linux server. Read-only checks: effective SSH configuration with <code>sshd -T</code>, firewall state, users and sudo, kernel parameters, and package updates. No login with write access; no configuration changes; no remediation.</p>
+
+<div class="finding">
+  <div class="finding-top">
+    <h3>Password authentication is enabled</h3>
+    <span class="priority high">Priority: high</span>
+  </div>
+  <p><b>Evidence.</b> The effective SSH configuration accepts passwords:</p>
+  <pre class="wrap">$ sshd -T | grep -i '^passwordauthentication'
+passwordauthentication yes</pre>
+  <p><b>Why it matters.</b> An internet-facing SSH service that accepts passwords is exposed to automated brute-force attempts. Key-only access removes that path without changing what legitimate users can do.</p>
+  <p><b>Recommended next step.</b> Confirm key-based access in a second SSH session, then disable password authentication and reload sshd. Verify with a new connection. This recommendation is not part of the Health Check; the assessment made no changes.</p>
+</div>
+
+<div class="finding">
+  <div class="finding-top">
+    <h3>X11 forwarding is enabled</h3>
+    <span class="priority medium">Priority: medium</span>
+  </div>
+  <p><b>Evidence.</b> The effective SSH configuration forwards X11:</p>
+  <pre class="wrap">$ sshd -T | grep -i '^x11forwarding'
+x11forwarding yes</pre>
+  <p><b>Why it matters.</b> X11 forwarding opens a data channel that a server does not need unless someone uses graphical applications over SSH. Disabling it reduces the surface without affecting normal shell access.</p>
+  <p><b>Recommended next step.</b> Disable X11 forwarding unless the host is deliberately used for remote graphical sessions. This is a separate change, not included in the €49 assessment.</p>
+</div>
+
+<h2>What you receive</h2>
+<div class="box">
+  <h4>Deliverable</h4>
+  <p>A prioritized report with the scope, findings, evidence, priority, recommended next step and limits. One Linux server, read-only. No configuration changes or implementation. No charge if there are no medium- or high-severity findings. The €49 is credited toward hardening if you continue.</p>
+</div>
+
+<h2>What stayed open</h2>
+<ul>
+  <li>No authenticated vulnerability scan and no application review.</li>
+  <li>No changes were made, so these findings remain open until a separate hardening engagement.</li>
+  <li>One server at one point in time; configuration can change after the check.</li>
+</ul>
+<p class="limit">A sample report is useful only if its limits are visible. This one is illustrative, not a guarantee about another host.</p>
+
+<div class="btns" style="margin-top:28px">
+  <a class="b b-pri" href="/#health-check">Request a Server Health Check · €49</a>
+  <a class="b b-line" href="/blog/hardening-report-example.html">Hardening example (before/after)</a>
+</div>
+<p class="note">The hardening example is a separate before/after lab. Implementing fixes is not included in the €49 Health Check.</p>
+
+</div>
+</div></main>
+
+<footer><div class="wrap foot">
+  <span>© <span id="y"></span> 7sh1d0w7x <span class="pron">· read “seven-shadow-sevenx”</span> — secure self-hosted &amp; AI/MCP security</span>
+  <span><a class="u" href="https://github.com/7sh1d0w7x" target="_blank" rel="noopener">github</a> · timisoara, ro · remote</span>
+</div></footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+</body>
+</html>
