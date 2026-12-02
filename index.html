@@ -49,7 +49,7 @@
       <div class="offer-kicker">Server Health Check · €49</div>
       <p class="offer-line"><b>One Linux server. No changes. A prioritized report with evidence.</b></p>
       <div class="btns">
-        <a class="b b-pri" href="#health-check">Request a Server Health Check · €49</a>
+        <a class="b b-pri" href="#contact" data-service="Server Health Check · €49">Request a Server Health Check · €49</a>
         <a class="b b-line" href="/health-check-sample.html">See a sample audit report</a>
       </div>
       <p class="hero-guarantee">No charge if the assessment finds no medium- or high-severity issues.</p>
@@ -336,7 +336,7 @@
       var outcome = field('outcome');
       var deadline = field('deadline');
       var msg = field('msg');
-      var subject = (service || 'Server work') + ' — ' + (name || 'enquiry');
+      var subject = 'Server work — ' + (name || 'enquiry');
       var lines = [
         'New inquiry',
         '',
