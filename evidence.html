@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What an evidence pack looks like — 7sh1d0w7x</title>
-<meta name="description" content="A hardening assessment hands you a short report and the raw evidence behind it: 11 read-only checks on one lab VM, before and after, with checksums.">
+<title>Evidence &amp; Trust Center — 7sh1d0w7x</title>
+<meta name="description" content="Public release registry, version-specific sources, reproducible verification, security policies, limitations and licensing for LinVisor, state-witness and mcp-tool-scanner.">
 <meta property="og:site_name" content="7sh1d0w7x">
-<meta property="og:type" content="article">
-<meta property="og:title" content="What an evidence pack looks like — 7sh1d0w7x">
-<meta property="og:description" content="A short report plus the raw evidence behind it — 11 read-only checks, before and after, on one lab VM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evidence &amp; Trust Center — 7sh1d0w7x">
+<meta property="og:description" content="Public release registry, version-specific sources, reproducible verification, security policies and documented limitations.">
 <meta property="og:url" content="https://7sh1d0w7x.github.io/evidence.html">
 <meta property="og:image" content="https://7sh1d0w7x.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What an evidence pack looks like — 7sh1d0w7x">
-<meta name="twitter:description" content="A short report plus the raw evidence behind it, on one lab VM.">
+<meta name="twitter:title" content="Evidence &amp; Trust Center — 7sh1d0w7x">
+<meta name="twitter:description" content="Public release registry, version-specific sources, reproducible verification, security policies and documented limitations.">
 <meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
 <meta name="theme-color" content="#0a0c0b">
 <link rel="canonical" href="https://7sh1d0w7x.github.io/evidence.html">
@@ -32,7 +32,9 @@
   <nav>
     <a href="/#services">/services</a>
     <a href="/work.html">/work</a>
-    <a href="/linux-doctor.html">/linux-doctor</a>
+    <a href="/linvisor.html">/linvisor</a>
+    <a href="/mcp-tool-scanner.html">/mcp-tool-scanner</a>
+    <a href="/evidence.html">/evidence</a>
     <a href="/blog/">/blog</a>
     <a href="/#faq">/faq</a>
     <a href="/#contact">/contact</a>
@@ -43,8 +45,82 @@
 
 <p style="margin-bottom:18px"><a href="/work.html" style="font-family:'JetBrains Mono',monospace;font-size:12.5px">← /work</a></p>
 
-<h1>What an evidence pack looks like</h1>
-<div class="meta">2026-10-30 · artifact example · one disposable lab VM</div>
+<h1>Evidence &amp; Trust Center</h1>
+<div class="meta">Last reviewed 2026-12-26 · public releases and source references</div>
+<p>Claims on this site should be checkable without trusting the site. This page lists the public release record for the three open-source tools, links to version-specific sources, gives reproducible verification steps, and states the limits and trust boundaries of each.</p>
+<p>Each entry separates the <b>tagged release</b> from <b>public development on the repository's main branch</b>. Unpublished work, private tiers and internal reports are not part of this record.</p>
+<p><b>On this page:</b> <a class="u" href="#release-registry">Release registry</a> · <a class="u" href="#sources">Sources</a> · <a class="u" href="#verify">Verification</a> · <a class="u" href="#security">Security &amp; disclosure</a> · <a class="u" href="#boundaries">Trust boundaries</a> · <a class="u" href="#licensing">Licensing &amp; provenance</a> · <a class="u" href="#lab-evidence">Lab artifact</a></p>
+
+<h2 id="release-registry">Release registry</h2>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor</span><div><b>Release:</b> <a class="u" href="https://github.com/7sh1d0w7x/linvisor/releases/tag/v0.9.2" target="_blank" rel="noopener">v0.9.2 ↗</a> (2026-12-05) · <a class="u" href="https://github.com/7sh1d0w7x/linvisor" target="_blank" rel="noopener">repository ↗</a> · GPL-3.0-or-later free edition; commercial license in repo. <b>Artifacts:</b> AppImage, .deb, .rpm, CLI tarball, <code>SHA256SUMS</code>, <code>SHA256SUMS-bundles.txt</code> and detached <code>.sig</code> files; release assets use legacy <code>linux-doctor</code> / <code>Linux.Doctor</code> names.<br><b>Public development state:</b> <code>main</code> carries the LinVisor rebrand (CHANGELOG <code>[Unreleased]</code>, 2026-12-12), after this release.</div></div>
+  <div class="row"><span class="lbl">state-witness</span><div><b>Release:</b> <a class="u" href="https://github.com/7sh1d0w7x/state-witness/releases/tag/v0.2.2" target="_blank" rel="noopener">v0.2.2 ↗</a> (2026-11-09) · <a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">repository ↗</a> · MIT OR Apache-2.0. <b>Artifacts:</b> <code>state-witness-x86_64-linux-musl</code> static binary and <code>state-witness-x86_64-linux-musl.sha256</code>.<br><b>Public development state:</b> <code>main</code> has commits after the v0.2.2 tag; they are not part of this release record.</div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner</span><div><b>Release:</b> <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 ↗</a> (2026-11-09) · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">repository ↗</a> · MIT. <b>Artifacts:</b> source tag only; no binary assets. Includes the <code>mcp-scan</code> console script, pre-commit hook, tests and <code>SECURITY.md</code>.<br><b>Public development state:</b> <code>main</code> has commits after v0.1.0; only the released scope is recorded here.</div></div>
+</div>
+
+<h2 id="sources">Version-specific sources &amp; documentation</h2>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor v0.9.2</span><div><a class="u" href="https://github.com/7sh1d0w7x/linvisor/tree/v0.9.2" target="_blank" rel="noopener">tag tree v0.9.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/README.md" target="_blank" rel="noopener">README v0.9.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG v0.9.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/doctrine.md" target="_blank" rel="noopener">docs/doctrine.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/limitations.md" target="_blank" rel="noopener">docs/limitations.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/compatibility.md" target="_blank" rel="noopener">docs/compatibility.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/licensing.md" target="_blank" rel="noopener">docs/licensing.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/trademark.md" target="_blank" rel="noopener">docs/trademark.md ↗</a>. Rebrand state: <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG on main ↗</a>.</div></div>
+  <div class="row"><span class="lbl">state-witness v0.2.2</span><div><a class="u" href="https://github.com/7sh1d0w7x/state-witness/tree/v0.2.2" target="_blank" rel="noopener">tag tree v0.2.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/README.md" target="_blank" rel="noopener">README v0.2.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG v0.2.2 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/SECURITY.md" target="_blank" rel="noopener">SECURITY.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/docs/CHECKS.md" target="_blank" rel="noopener">docs/CHECKS.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/docs/DESIGN.md" target="_blank" rel="noopener">docs/DESIGN.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/docs/EXAMPLE-REPORT.md" target="_blank" rel="noopener">docs/EXAMPLE-REPORT.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/docs/COMPARISON.md" target="_blank" rel="noopener">docs/COMPARISON.md ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/tree/v0.2.2/docs/runbooks" target="_blank" rel="noopener">docs/runbooks/ ↗</a>.</div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner v0.1.0</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/tree/v0.1.0" target="_blank" rel="noopener">tag tree v0.1.0 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/README.md" target="_blank" rel="noopener">README v0.1.0 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/scan_tools.py" target="_blank" rel="noopener">scan_tools.py ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/tests/test_scan_tools.py" target="_blank" rel="noopener">tests ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/SECURITY.md" target="_blank" rel="noopener">SECURITY.md v0.1.0 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/tree/v0.1.0/examples" target="_blank" rel="noopener">examples/ ↗</a> · <a class="u" href="/mcp-tool-scanner.html">case study</a>.</div></div>
+</div>
+
+<h2 id="verify">Reproducible verification</h2>
+<p>Run these against the public release or tagged source. Commands marked <b>verified 2026-12-25</b> were executed in a disposable directory during this page update; they show reproducibility for the published bytes, not a guarantee about any other host.</p>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor v0.9.2</span><div>
+    <p>Release assets include <code>SHA256SUMS</code> (CLI tarball) and <code>SHA256SUMS-bundles.txt</code> (AppImage, .deb, .rpm, <code>.sig</code> files and <code>latest.json</code>), plus detached <code>.sig</code> files. The v0.9.2 README’s “Verify your download” section documents signature verification with <code>scripts/verify-updater-signature.mjs</code> and the public key embedded in <code>src-tauri/tauri.conf.json</code>. For a plain integrity check, compare a downloaded file’s SHA-256 with the matching line in <code>SHA256SUMS-bundles.txt</code> by file name (manifest paths are relative to the build’s <code>dist/</code>).</p>
+    <pre># checksum (example: AppImage)
+sha256sum ~/Downloads/linux-doctor-0.9.2-x86_64.AppImage
+# compare with the linux-doctor-0.9.2-x86_64.AppImage line in SHA256SUMS-bundles.txt</pre>
+    <p>Source checkout at the tag: <code>npm test</code> (Node 20+ per <code>package.json</code>). Signature verification commands are in the <a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/README.md" target="_blank" rel="noopener">v0.9.2 README</a>.</p>
+  </div></div>
+  <div class="row"><span class="lbl">state-witness v0.2.2</span><div>
+    <p><b>Verified 2026-12-25:</b> downloaded the published binary and its <code>.sha256</code> file, checked the digest and ran <code>version</code>; output: <code>state-witness-x86_64-linux-musl: OK</code> and <code>state-witness 0.2.2</code>.</p>
+    <pre>base=https://github.com/7sh1d0w7x/state-witness/releases/download/v0.2.2
+curl -fsSL "$base/state-witness-x86_64-linux-musl" -o state-witness-x86_64-linux-musl
+curl -fsSL "$base/state-witness-x86_64-linux-musl.sha256" -o state-witness-x86_64-linux-musl.sha256
+sha256sum -c state-witness-x86_64-linux-musl.sha256
+chmod +x state-witness-x86_64-linux-musl
+./state-witness-x86_64-linux-musl version</pre>
+    <p>Source-level checks documented in the repo: <code>cargo fmt --check</code>, <code>cargo clippy --all-targets -- -D warnings</code>, <code>cargo test</code>. See <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/README.md" target="_blank" rel="noopener">README v0.2.2</a> and <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/docs/EXAMPLE-REPORT.md" target="_blank" rel="noopener">docs/EXAMPLE-REPORT.md</a>.</p>
+  </div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner v0.1.0</span><div>
+    <p><b>Verified 2026-12-25:</b> checked out the v0.1.0 tag; the unit test suite passed; <code>examples/tools-poisoned.json</code> exited <code>1</code> with four signals; <code>examples/tools-clean.json</code> exited <code>0</code>; malformed JSON exited <code>2</code> with an error on stderr.</p>
+    <pre>git clone --depth 1 --branch v0.1.0 https://github.com/7sh1d0w7x/mcp-tool-scanner
+cd mcp-tool-scanner
+python3 -m unittest discover -s tests -v
+python3 scan_tools.py examples/tools-poisoned.json; echo "exit $?"
+python3 scan_tools.py examples/tools-clean.json; echo "exit $?"
+printf '{oops' &gt; bad.json
+python3 scan_tools.py bad.json; echo "exit $?"</pre>
+    <p>CI configuration in the tag runs the unit suite plus a CLI contract check. Details: <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/README.md" target="_blank" rel="noopener">README v0.1.0</a> and the <a class="u" href="/mcp-tool-scanner.html">engineering case study</a>.</p>
+  </div></div>
+</div>
+
+<h2 id="security">Security policies &amp; disclosure</h2>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor v0.9.2</span><div>No standalone <code>SECURITY.md</code> is present in the v0.9.2 tree. The v0.9.2 README points to <a class="u" href="https://github.com/7sh1d0w7x/linvisor/issues" target="_blank" rel="noopener">GitHub Issues</a> for bugs and check requests and <a class="u" href="https://github.com/7sh1d0w7x/linvisor/discussions" target="_blank" rel="noopener">GitHub Discussions</a> for questions and ideas. No private disclosure channel is documented for this release — do not publish sensitive vulnerability details in public issues.</div></div>
+  <div class="row"><span class="lbl">state-witness v0.2.2</span><div><a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/v0.2.2/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a> asks reporters <b>not</b> to open a public issue. It directs vulnerability reports to GitHub Security Advisories (Security tab → Report a vulnerability) or email to the maintainer (see the repository profile), including description/impact, reproduction steps, affected version and any suggested fix. Scope includes leaks of sensitive configuration, unintended writes and privilege escalation via crafted input. Note: its supported-versions table still reads <code>0.0.x</code>; the current release is v0.2.2.</div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner v0.1.0</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/SECURITY.md" target="_blank" rel="noopener">SECURITY.md v0.1.0</a>: missed or incorrect flags are normal public issues (the catalog is public data); issues that could affect users of the scanner — a crash triggered by a hostile catalog, or a way to make the scanner execute input — go through the <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/security/advisories/new" target="_blank" rel="noopener">private GitHub advisory form</a>. Scope: the scanner, its exit-code contract and malformed-input handling; out of scope: the MCP servers whose output you scan. No bounty.</div></div>
+</div>
+
+<h2 id="boundaries">Trust boundaries &amp; limitations</h2>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor v0.9.2</span><div>Diagnostics read the system and do not change configuration; LinVisor writes its own history and cache, and commands it invokes can leave their own caches. Fixes are opt-in: <code>--fix</code> prints a plan, <code>--fix --yes</code> runs only <code>[apply]</code> entries from the pinned safe-fix catalog, and <code>[manual]</code> items are never executed. Release-specific known limitations: <code>checkErrors</code> does not affect the health score yet, and WiFi, Wayland, boot, crash, fstrim and backup still have unreadable-data paths that stay silent. It is not a compliance or penetration-testing certification. Release v0.9.2 predates the LinVisor rebrand on <code>main</code>.</div></div>
+  <div class="row"><span class="lbl">state-witness v0.2.2</span><div>Read-only auditor; it never modifies the host. 25 checks across five commands; <code>Skip</code> is not <code>pass</code>; provenance names the command or file, but line-level file attribution is not implemented; JSON output is not versioned yet; no remediation, no SARIF, no compliance mapping; heuristic rules are defaults, not a policy engine. The README states there has been no independent audit and no third-party reproduction.</div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner v0.1.0</span><div>Static metadata analysis only: reads a captured <code>tools/list</code> description field; no network, no server connection, no tool execution, no runtime authorization or enforcement. Keyword heuristics have documented false positives and false negatives; v0.1.0 scans only <code>description</code> (not <code>title</code>, schema descriptions, <code>outputSchema</code> or server instructions), only the captured page, English-only, and does not catch paraphrases or obfuscation. A clean scan is not a safety proof. No accuracy or performance benchmark is published.</div></div>
+</div>
+
+<h2 id="licensing">Licensing &amp; artifact provenance</h2>
+<div class="pf">
+  <div class="row"><span class="lbl">LinVisor</span><div>Free edition: GPL-3.0-or-later; a commercial license is available in the repository (<a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">COMMERCIAL-LICENSE.md v0.9.2 ↗</a>); the name and logo are not covered by the code license (<a class="u" href="https://github.com/7sh1d0w7x/linvisor/blob/v0.9.2/docs/trademark.md" target="_blank" rel="noopener">docs/trademark.md ↗</a>). v0.9.2 release assets list AppImage, .deb, .rpm, CLI tarball, <code>SHA256SUMS</code>, <code>SHA256SUMS-bundles.txt</code> and detached <code>.sig</code> files; asset names still use <code>linux-doctor</code>/<code>Linux.Doctor</code>. The rebrand on <code>main</code> is marked <code>[Unreleased]</code> in CHANGELOG and is not part of the tagged v0.9.2 release.</div></div>
+  <div class="row"><span class="lbl">state-witness</span><div>Dual-licensed MIT OR Apache-2.0 (<code>Cargo.toml</code>, <code>LICENSE-MIT</code>, <code>LICENSE-APACHE</code>). v0.2.2 release provides a static x86_64-linux-musl binary and its SHA-256 file; the source is the public tag. The digest and version were verified on 2026-12-25 (above).</div></div>
+  <div class="row"><span class="lbl">mcp-tool-scanner</span><div>MIT (<code>LICENSE</code>); v0.1.0 is a source tag with no binary assets; installation is from source (<code>pipx install git+https://github.com/7sh1d0w7x/mcp-tool-scanner</code>) and includes the <code>mcp-scan</code> console script and pre-commit hook. Later commits on <code>main</code> are public development state, not part of the v0.1.0 record.</div></div>
+</div>
+
+<h2 id="lab-evidence">Lab artifact: hardening evidence pack</h2>
+<p style="color:var(--mut);font-size:13px;margin-bottom:16px">Collected 2026-10-30 on one disposable lab VM. The files below are lab examples, not client engagements or certification.</p>
 
 <h2>The question</h2>
 <p>A server hardening assessment answers one question, in plain terms: <b>is this machine actually set up the way everyone assumes it is?</b></p>

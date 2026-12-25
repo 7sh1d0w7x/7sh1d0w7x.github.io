@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinVisor — evidence-driven Linux diagnostics</title>
+<meta name="description" content="LinVisor (formerly Linux Doctor) runs read-only Linux health checks, explains problems in plain language, and remembers what changed. Free and open source.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="canonical" href="https://7sh1d0w7x.github.io/linvisor.html">
+<meta property="og:site_name" content="7sh1d0w7x">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LinVisor — evidence-driven Linux diagnostics">
+<meta property="og:description" content="LinVisor (formerly Linux Doctor) runs read-only Linux health checks, explains problems in plain language, and remembers what changed.">
+<meta property="og:url" content="https://7sh1d0w7x.github.io/linvisor.html">
+<meta property="og:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinVisor — evidence-driven Linux diagnostics">
+<meta name="twitter:description" content="LinVisor (formerly Linux Doctor) runs read-only Linux health checks, explains problems in plain language, and remembers what changed.">
+<meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="/" aria-label="7sh1d0w7x">7sh1d0w<img src="/img/logo-mark-header.png" alt="7x" width="32" height="20"></a>
+  <nav>
+    <a href="/#services">/services</a>
+    <a href="/work.html">/work</a>
+    <a href="/linvisor.html">/linvisor</a>
+    <a href="/mcp-tool-scanner.html">/mcp-tool-scanner</a>
+    <a href="/evidence.html">/evidence</a>
+    <a href="/blog/">/blog</a>
+    <a href="/#faq">/faq</a>
+    <a href="/#contact">/contact</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">open source · evidence-driven · read-only checks</div>
+    <h1>Lin<span class="a">Visor</span></h1>
+    <p class="lead">Evidence-driven Linux diagnostics that find <b>real problems</b>, explain them in plain language, and remember what changed since the last run. Checks are read-only by default; fixes are opt-in.</p>
+    <div class="btns">
+      <a class="b b-pri" href="https://github.com/7sh1d0w7x/linvisor" target="_blank" rel="noopener">./view-on-github</a>
+      <a class="b b-line" href="#offer">./run-it-for-me</a>
+    </div>
+  </div>
+  <div class="term">
+    <div class="bar">
+      <span class="dot" style="background:#ff6b6b"></span>
+      <span class="dot" style="background:#02C1BA"></span>
+      <span class="dot" style="background:#5ce08a"></span>
+      <span style="color:#6d7872;font-size:11.5px;margin-left:8px;font-family:'JetBrains Mono',monospace">npx linvisor</span>
+    </div>
+    <div class="body"><span class="dim">$</span> <span class="c">npx linvisor</span>
+<span class="dim"># health score</span>  <span class="w">78/100</span>
+
+<span class="bad">✖</span> disk      <span class="dim">/ at 91% — clean up soon</span>
+<span class="bad">✖</span> systemd   <span class="dim">2 failed units</span>
+<span class="ok">✔</span> memory    <span class="dim">ok</span>
+<span class="w">!</span> updates   <span class="dim">security updates pending</span>
+
+<span class="dim">vs last run:</span> <span class="bad">1 new issue</span> <span class="dim">(disk grew 6%)</span></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[01]</span><h2>What it checks</h2></div>
+  <p class="sub">Safe checks across the system — each finding comes with an explanation and a copy-paste fix. Diagnostics do not change your configuration; LinVisor writes its own run history and cache, and commands it invokes can leave their own caches. Checks that do not apply are reported as skipped, not as passes; the README lists remaining limitations.</p>
+  <div class="grid2">
+    <div class="box"><h4>resources</h4><p>Disk, memory, inodes, load — before they become an outage.</p></div>
+    <div class="box"><h4>services</h4><p>Failed systemd units, containers that keep restarting.</p></div>
+    <div class="box"><h4>updates &amp; security</h4><p>Pending updates, firewall/SELinux/update-service posture, pending reboot.</p></div>
+    <div class="box"><h4>history &amp; diff</h4><p>A health score, a trend sparkline and a plain “new / fixed” diff on every run — so you see drift early.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[02]</span><h2>Run it yourself (free)</h2></div>
+  <p class="sub">One command, nothing to install permanently:</p>
+  <div class="code"><span class="dim">$</span> npx linvisor</div>
+  <p class="sub" style="margin-top:18px">LinVisor (formerly Linux Doctor) is free and open source under GPL-3.0-or-later. CLI, web dashboard and Tauri desktop app run the same checks; the latest release is <a class="u" href="https://github.com/7sh1d0w7x/linvisor/releases/latest" target="_blank" rel="noopener">v0.9.2 ↗</a>. Applying fixes is opt-in: <code>--fix</code> prints a plan, <code>--fix --yes</code> runs only <code>[apply]</code> entries from the pinned safe-fix catalog, and <code>[manual]</code> items stay manual.</p>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="offer">
+    <h3>Want me to run it — <span class="a">and tell you what to fix?</span></h3>
+    <p>The tool tells you <i>what</i> is wrong. I read the output, check the rest by hand, and say what matters first. Implementing the fixes is a separate step: hardening, from €179.</p>
+    <p><b style="color:var(--acc);font-family:'JetBrains Mono',monospace">Server Health Check · €49</b> — I run LinVisor on your server, hand you a prioritized report (what matters, what to fix first), and if you continue with hardening, the €49 comes off the price.</p>
+    <div class="btns">
+      <a class="b b-pri" href="/#contact">./get-a-health-check</a>
+      <a class="b b-line" href="https://github.com/7sh1d0w7x/linvisor" target="_blank" rel="noopener">./read-the-code</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>© <span id="y"></span> 7sh1d0w7x <span class="pron">· read “seven-shadow-sevenx”</span> — secure self-hosted &amp; AI/MCP security</span>
+  <span><a class="u" href="https://github.com/7sh1d0w7x" target="_blank" rel="noopener">github</a> · timisoara, ro · remote</span>
+</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>

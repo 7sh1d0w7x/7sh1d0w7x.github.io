@@ -35,7 +35,9 @@
   <nav>
     <a href="/#services">/services</a>
     <a href="/work.html">/work</a>
-    <a href="/linux-doctor.html">/linux-doctor</a>
+    <a href="/linvisor.html">/linvisor</a>
+    <a href="/mcp-tool-scanner.html">/mcp-tool-scanner</a>
+    <a href="/evidence.html">/evidence</a>
     <a href="/blog/">/blog</a>
     <a href="/#faq">/faq</a>
     <a href="/#contact">/contact</a>
@@ -159,7 +161,7 @@ printf '\xff\xfe' > bad-utf8.json
 python3 scan_tools.py bad-utf8.json; echo "exit $?"</pre>
 
 <p><b>What this demonstrates, and what it does not.</b> It demonstrates heuristic detection of metadata: a keyword-level scanner flagging a description that carries an instruction. It does not demonstrate that an agent executed that instruction, and it does not make a catalog with no signals safe — the scanner reads the description field of the page it is given.</p>
-<p>That is a smoke detector, not a lock. It catches the lazy version (most of what is actually deployed) and makes "review the catalog" a routine instead of a good intention. The scanner, a poisoned catalog and a clean one to compare are in <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">github.com/7sh1d0w7x/mcp-tool-scanner</a>.</p>
+<p>That is a smoke detector, not a lock. It catches the lazy version (most of what is actually deployed) and makes "review the catalog" a routine instead of a good intention. The scanner, a poisoned catalog and a clean one to compare are in <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">github.com/7sh1d0w7x/mcp-tool-scanner</a>. For the architecture, boundaries and documented limitations of the released tool, see the <a class="u" href="/mcp-tool-scanner.html">engineering case study</a>.</p>
 
 <h2>What I'd actually check on a real deployment</h2>
 <ol>

@@ -3,106 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>linux-doctor — read-only Linux health checks</title>
-<meta name="description" content="linux-doctor finds real problems on your Linux system, explains them, and remembers what changed. Open source, read-only, one command.">
-<meta name="theme-color" content="#0a0c0b">
-<link rel="canonical" href="https://7sh1d0w7x.github.io/linux-doctor.html">
-<meta property="og:site_name" content="7sh1d0w7x">
-<meta property="og:type" content="website">
-<meta property="og:title" content="linux-doctor — read-only Linux health checks">
-<meta property="og:description" content="linux-doctor finds real problems on your Linux system, explains them, and remembers what changed. Open source, read-only, one command.">
-<meta property="og:url" content="https://7sh1d0w7x.github.io/linux-doctor.html">
-<meta property="og:image" content="https://7sh1d0w7x.github.io/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="linux-doctor — read-only Linux health checks">
-<meta name="twitter:description" content="linux-doctor finds real problems on your Linux system, explains them, and remembers what changed. Open source, read-only, one command.">
-<meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<title>LinVisor (formerly Linux Doctor)</title>
+<meta name="description" content="LinVisor (formerly Linux Doctor) has moved to linvisor.html.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://7sh1d0w7x.github.io/linvisor.html">
+<meta http-equiv="refresh" content="0; url=/linvisor.html">
 </head>
 <body>
-
-<header><div class="wrap nav">
-  <a class="brand" href="/" aria-label="7sh1d0w7x">7sh1d0w<img src="/img/logo-mark-header.png" alt="7x" width="32" height="20"></a>
-  <nav>
-    <a href="/#services">/services</a>
-    <a href="/work.html">/work</a>
-    <a href="/linux-doctor.html">/linux-doctor</a>
-    <a href="/blog/">/blog</a>
-    <a href="/#faq">/faq</a>
-    <a href="/#contact">/contact</a>
-  </nav>
-</div></header>
-
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">open source · read-only</div>
-    <h1>linux-<span class="a">doctor</span></h1>
-    <p class="lead">Read-only Linux health checks that find <b>real problems</b>, explain them in plain language, and remember what changed since the last run. One command.</p>
-    <div class="btns">
-      <a class="b b-pri" href="https://github.com/7sh1d0w7x/linux-doctor" target="_blank" rel="noopener">./view-on-github</a>
-      <a class="b b-line" href="#offer">./run-it-for-me</a>
-    </div>
-  </div>
-  <div class="term">
-    <div class="bar">
-      <span class="dot" style="background:#ff6b6b"></span>
-      <span class="dot" style="background:#02C1BA"></span>
-      <span class="dot" style="background:#5ce08a"></span>
-      <span style="color:#6d7872;font-size:11.5px;margin-left:8px;font-family:'JetBrains Mono',monospace">npx linux-doctor</span>
-    </div>
-    <div class="body"><span class="dim">$</span> <span class="c">npx linux-doctor</span>
-<span class="dim"># health score</span>  <span class="w">78/100</span>
-
-<span class="bad">✖</span> disk      <span class="dim">/ at 91% — clean up soon</span>
-<span class="bad">✖</span> systemd   <span class="dim">2 failed units</span>
-<span class="ok">✔</span> memory    <span class="dim">ok</span>
-<span class="w">!</span> updates   <span class="dim">security updates pending</span>
-
-<span class="dim">vs last run:</span> <span class="bad">1 new issue</span> <span class="dim">(disk grew 6%)</span></div>
-  </div>
-</div></div>
-
-<section><div class="wrap">
-  <div class="shead"><span class="idx">[01]</span><h2>What it checks</h2></div>
-  <p class="sub">Safe, read-only checks — it never modifies your system. Each finding comes with an explanation and a copy-paste fix.</p>
-  <div class="grid2">
-    <div class="box"><h4>resources</h4><p>Disk, memory, inodes, load — before they become an outage.</p></div>
-    <div class="box"><h4>services</h4><p>Failed systemd units, containers that keep restarting.</p></div>
-    <div class="box"><h4>updates --security</h4><p>Pending security patches, outdated kernels.</p></div>
-    <div class="box"><h4>diff</h4><p>A plain “new / fixed” diff on every run — so you see drift early.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="shead"><span class="idx">[02]</span><h2>Run it yourself (free)</h2></div>
-  <p class="sub">One command, nothing to install permanently:</p>
-  <div class="code"><span class="dim">$</span> npx linux-doctor</div>
-  <p class="sub" style="margin-top:18px">Open source, actively maintained. The core is free forever — because the checks should be available to everyone.</p>
-</div></section>
-
-<section id="offer"><div class="wrap">
-  <div class="offer">
-    <h3>Want me to run it — <span class="a">and tell you what to fix?</span></h3>
-    <p>The tool tells you <i>what</i> is wrong. I read the output, check the rest by hand, and say what matters first. Implementing the fixes is a separate step: hardening, from €179.</p>
-    <p><b style="color:var(--acc);font-family:'JetBrains Mono',monospace">Server Health Check · €49</b> — I run linux-doctor on your server, hand you a prioritized report (what matters, what to fix first), and if you continue with hardening, the €49 comes off the price.</p>
-    <div class="btns">
-      <a class="b b-pri" href="/#contact">./get-a-health-check</a>
-      <a class="b b-line" href="https://github.com/7sh1d0w7x/linux-doctor" target="_blank" rel="noopener">./read-the-code</a>
-    </div>
-  </div>
-</div></section>
-
-<footer><div class="wrap foot">
-  <span>© <span id="y"></span> 7sh1d0w7x <span class="pron">· read “seven-shadow-sevenx”</span> — secure self-hosted &amp; AI/MCP security</span>
-  <span><a class="u" href="https://github.com/7sh1d0w7x" target="_blank" rel="noopener">github</a> · timisoara, ro · remote</span>
-</div></footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<h1>LinVisor (formerly Linux Doctor)</h1>
+<p>LinVisor was formerly Linux Doctor. <a href="/linvisor.html">Continue to LinVisor →</a></p>
 </body>
 </html>

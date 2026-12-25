@@ -34,7 +34,9 @@
   <nav>
     <a href="#services">/services</a>
     <a href="/work.html">/work</a>
-    <a href="/linux-doctor.html">/linux-doctor</a>
+    <a href="/linvisor.html">/linvisor</a>
+    <a href="/mcp-tool-scanner.html">/mcp-tool-scanner</a>
+    <a href="/evidence.html">/evidence</a>
     <a href="/blog/">/blog</a>
     <a href="#faq">/faq</a>
     <a href="#contact">/contact</a>
@@ -91,7 +93,7 @@
         <li>Before/after report, with the evidence for each setting</li>
         <li>Optional: Nginx, TLS, Docker, monitoring</li>
       </ul>
-      <p class="sub"><b>Evidence:</b> a <a class="u" href="/blog/hardening-report-example.html">hardening example (before/after lab)</a>, plus the two open-source tools below.</p>
+      <p class="sub"><b>Evidence:</b> a <a class="u" href="/blog/hardening-report-example.html">hardening example (before/after lab)</a>, plus the open-source tools below.</p>
       <p class="sub"><b>You receive:</b> a written before/after report, the raw evidence, and the rollback step for each change — or the reason it has none.</p>
       <p class="sub"><b>Rollback:</b> each change is listed with its rollback step, or with why it has none. Full reversal depends on the snapshot taken before the work and on what the change touched — where a clean rollback is not possible, the report says so before the change is applied.</p>
       <p class="sub"><b>Not included:</b> application code review, compliance certification, 24/7 monitoring, changes outside the agreed window.</p>
@@ -135,17 +137,17 @@
 
   <div id="evidence">
     <h3 style="font-size:20px;margin-top:46px">Evidence you can inspect</h3>
-    <p class="sub">Each item is public: a report, a repository, or a lab write-up. Where a public artifact does not exist, the entry says so.</p>
+    <p class="sub">Each item is public: a report, a repository, or a lab write-up. Where a public artifact does not exist, the entry says so. Release records, version-specific sources and verification steps are collected in the <a class="u" href="/evidence.html">Evidence &amp; Trust Center ↗</a>.</p>
     <div class="pf">
       <div class="row"><span class="lbl">hardening example</span><div><b>Lab.</b> A Fedora container I hardened for the write-up. <a class="u" href="/blog/hardening-report-example.html">Read the before/after lab example ↗</a><br>
         <b>Shows:</b> the report format, the output attached to each setting, and the drop-in override trap.<br>
         <b>Does not show:</b> a client engagement, or that any specific server is secure.</div></div>
-      <div class="row"><span class="lbl">state-witness</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">github/state-witness ↗</a><br>
-        <b>Shows:</b> checks against what the host enforces — <code>sshd -T</code>, <code>sysctl</code>, firewall, users — each finding naming its source.<br>
-        <b>Does not show:</b> remediation, SARIF, or compliance mapping, and the README says so.</div></div>
-      <div class="row"><span class="lbl">linux-doctor</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/linux-doctor" target="_blank" rel="noopener">github/linux-doctor ↗</a><br>
-        <b>Shows:</b> read-only checks with plain-language explanations, history diffing, and a dry-run fix plan.<br>
-        <b>Does not show:</b> automatic repairs — <code>--fix</code> only prints a plan, and applying it needs a second explicit opt-in.</div></div>
+      <div class="row"><span class="lbl">state-witness</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">github/state-witness ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/state-witness/releases/latest" target="_blank" rel="noopener">v0.2.2 ↗</a><br>
+        <b>Shows:</b> 25 checks against what the host enforces — <code>sshd -T</code>, <code>sysctl -n</code>, firewall, users, atomic deployments — each finding naming the command or file it came from.<br>
+        <b>Does not show:</b> remediation, SARIF, compliance mapping, or line-level file attribution — the README says so.</div></div>
+      <div class="row"><span class="lbl">linvisor</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/linvisor" target="_blank" rel="noopener">github/linvisor ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor/releases/latest" target="_blank" rel="noopener">v0.9.2 ↗</a><br>
+        <b>Shows:</b> read-only Linux diagnostics with plain-language explanations, health score and history diff, and an opt-in safe-fix catalog.<br>
+        <b>Does not show:</b> unattended repair — <code>--fix</code> prints a plan, applying fixes needs <code>--fix --yes</code>, and <code>[manual]</code> items are never run.</div></div>
       <div class="row"><span class="lbl">n8n lab</span><div><b>Lab.</b> <a class="u" href="/work.html">Summary and one illustrative graphic on the work page ↗</a><br>
         <b>Public:</b> a written summary and one illustrative graphic of the workflow graph.<br>
         <b>Not public:</b> the compose file, exported workflows and logs — nothing that would let you reproduce or independently verify the setup.<br>
@@ -153,7 +155,7 @@
       <div class="row"><span class="lbl">MCP poisoning lab</span><div><b>Lab.</b> <a class="u" href="/blog/tool-poisoning-by-hand.html">Read it ↗</a><br>
         <b>Shows:</b> a poisoned tool description reaching the model's context through the catalog, captured as output, and a scanner that flags it.<br>
         <b>Does not show:</b> a model obeying the instruction — that would need tool-call logs, which the lab did not capture.</div></div>
-      <div class="row"><span class="lbl">mcp-tool-scanner</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">github/mcp-tool-scanner ↗</a><br>
+      <div class="row"><span class="lbl">mcp-tool-scanner</span><div><b>Open source.</b> <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">github/mcp-tool-scanner ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/latest" target="_blank" rel="noopener">v0.1.0 ↗</a> · <a class="u" href="/mcp-tool-scanner.html">read more ↗</a><br>
         <b>Shows:</b> catalog validation, keyword signals with exit codes, and a documented list of false positives and negatives.<br>
         <b>Does not show:</b> that a server is safe — it is a review aid that reads the description field of the captured page.</div></div>
     </div>
@@ -167,7 +169,7 @@
 
   <div class="entry" id="health-check">
     <h3>Start with a Server Health Check · <span class="a">€49</span></h3>
-    <p>I run <b>linux-doctor</b> and a manual pass on your server, and hand you a prioritized report: what is exposed, what matters, what to fix first — with the evidence behind each finding. <b>Nothing on the system is changed</b>, and implementing the fixes is not included. If you go on to hardening, the €49 comes off the price. It is an entry option, not a required step before hardening — you can start with any service.</p>
+    <p>I run <b>LinVisor</b> and a manual pass on your server, and hand you a prioritized report: what is exposed, what matters, what to fix first — with the evidence behind each finding. <b>Nothing on the system is changed</b>, and implementing the fixes is not included. If you go on to hardening, the €49 comes off the price. It is an entry option, not a required step before hardening — you can start with any service.</p>
     <p class="sub"><b>Next step:</b> request the check below; I reply with a short scope confirmation and a start date. No changes happen before you approve the scope.</p>
     <div class="service-actions">
       <a class="b b-pri" href="#contact" data-service="Server Health Check · €49">Request a Server Health Check · €49</a>
@@ -207,7 +209,7 @@
         <span class="pill">⚡ async · no calls</span>
         <span class="pill avail">● available for work</span>
       </div>
-      <p>I run Linux servers and self-host automation for small teams. I moved off Windows years ago and never looked back — now I build the tools I use (<a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">state-witness</a>, <a class="u" href="/linux-doctor.html">linux-doctor</a>) and work in writing, from Timișoara.</p>
+      <p>I run Linux servers and self-host automation for small teams. I moved off Windows years ago and never looked back — now I build the tools I use (<a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">state-witness</a>, <a class="u" href="/linvisor.html">LinVisor</a>) and work in writing, from Timișoara.</p>
       <p>Fixed price · documented · no calls. Health Check: no charge if there are no medium- or high-severity findings.</p>
       <div class="about-links">
         <a class="b b-line" href="https://github.com/7sh1d0w7x" target="_blank" rel="noopener">github ↗</a>
@@ -218,8 +220,8 @@
   </div>
   <p class="sub">I build the tools I use. Open source, tested, public.</p>
   <div class="proof">
-    <div><img src="/img/state-witness.gif" width="1000" height="620" alt="state-witness running in a terminal: deployment checks, sysctl hardening, firewall" loading="lazy"><h4>state-witness</h4><p>A security auditor for Linux (Rust) — SSH, firewall, users, sysctl. The same checks I run on your server.</p><p style="margin-top:10px"><a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">github/state-witness ↗</a></p></div>
-    <div><img src="/img/linux-doctor.gif" width="1000" height="640" alt="linux-doctor running in a terminal: health score, START HERE action, findings with fixes" loading="lazy"><h4>linux-doctor</h4><p>Read-only Linux health checks that explain problems and remember what changed. 14★.</p><p style="margin-top:10px"><a class="u" href="/linux-doctor.html">read more ↗</a></p></div>
+    <div><img src="/img/state-witness.gif" width="1000" height="620" alt="state-witness running in a terminal: deployment checks, sysctl hardening, firewall" loading="lazy"><h4>state-witness</h4><p>Effective-state Linux security auditor (Rust): 25 checks across SSH, sysctl, firewall, users and atomic deployments. Latest release v0.2.2.</p><p style="margin-top:10px"><a class="u" href="https://github.com/7sh1d0w7x/state-witness" target="_blank" rel="noopener">github/state-witness ↗</a></p></div>
+    <div><img src="/img/linvisor.gif" width="950" height="622" alt="LinVisor running in a terminal: health score, START HERE action, findings with fixes" loading="lazy"><h4>LinVisor</h4><p>Read-only Linux diagnostics that explain problems and remember what changed. Latest release v0.9.2.</p><p style="margin-top:10px"><a class="u" href="/linvisor.html">read more ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/linvisor" target="_blank" rel="noopener">github/linvisor ↗</a></p></div>
   </div>
   <p style="margin-top:28px"><a class="u" href="/work.html">labs and open source — tested backup, self-hosted automation, and the tooling behind them ↗</a></p>
   <p style="margin-top:12px"><a class="u" href="/blog/tool-poisoning-by-hand.html">new — I poisoned my own MCP server: hands-on tool poisoning, real client output, and the scanner that catches it ↗</a></p>

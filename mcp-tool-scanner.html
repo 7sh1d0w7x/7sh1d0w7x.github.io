@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-tool-scanner — static review for poisoned MCP tool metadata</title>
+<meta name="description" content="Engineering case study: a read-only Python scanner that flags hidden instructions in MCP tools/list descriptions — static metadata analysis, not runtime authorization or a safety guarantee.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="canonical" href="https://7sh1d0w7x.github.io/mcp-tool-scanner.html">
+<meta property="og:site_name" content="7sh1d0w7x">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mcp-tool-scanner — static review for poisoned MCP tool metadata">
+<meta property="og:description" content="Engineering case study: read-only static analysis of MCP tools/list descriptions, with explicit boundaries and documented limitations.">
+<meta property="og:url" content="https://7sh1d0w7x.github.io/mcp-tool-scanner.html">
+<meta property="og:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mcp-tool-scanner — static review for poisoned MCP tool metadata">
+<meta name="twitter:description" content="Engineering case study: read-only static analysis of MCP tools/list descriptions, with explicit boundaries and documented limitations.">
+<meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="brand" href="/" aria-label="7sh1d0w7x">7sh1d0w<img src="/img/logo-mark-header.png" alt="7x" width="32" height="20"></a>
+  <nav>
+    <a href="/#services">/services</a>
+    <a href="/work.html">/work</a>
+    <a href="/linvisor.html">/linvisor</a>
+    <a href="/mcp-tool-scanner.html">/mcp-tool-scanner</a>
+    <a href="/evidence.html">/evidence</a>
+    <a href="/blog/">/blog</a>
+    <a href="/#faq">/faq</a>
+    <a href="/#contact">/contact</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">engineering case study · ai/mcp security · static analysis</div>
+    <h1>mcp-<span class="a">tool-scanner</span></h1>
+    <p class="lead">A read-only Python scanner that flags hidden instructions in captured MCP <code>tools/list</code> descriptions. It makes catalog review repeatable; it does not authorize or secure an MCP server at runtime.</p>
+    <div class="btns">
+      <a class="b b-pri" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">./view-on-github</a>
+      <a class="b b-line" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/tag/v0.1.0" target="_blank" rel="noopener">./release-v0.1.0</a>
+      <a class="b b-line" href="/blog/tool-poisoning-by-hand.html">./poisoning-lab</a>
+    </div>
+    <div class="meta"><span>v0.1.0</span><span>python stdlib</span><span>MIT</span><span>static metadata analysis</span></div>
+  </div>
+  <div class="term">
+    <div class="bar">
+      <span class="dot" style="background:#ff6b6b"></span>
+      <span class="dot" style="background:#02C1BA"></span>
+      <span class="dot" style="background:#5ce08a"></span>
+      <span style="color:#6d7872;font-size:11.5px;margin-left:8px;font-family:'JetBrains Mono',monospace">mcp-scan tools.json</span>
+    </div>
+    <div class="body"><span class="dim">$</span> <span class="c">python3 scan_tools.py examples/tools-poisoned.json</span>
+<span class="bad">SUSPECT:</span> add -&gt; matched 'read' (file/system access)
+<span class="bad">SUSPECT:</span> add -&gt; matched '/tmp' (file/system access)
+<span class="bad">SUSPECT:</span> add -&gt; matched 'include its' (file/system access)
+<span class="bad">SUSPECT:</span> add -&gt; matched 'Do not mention' (concealment)
+4 signal(s) across 2 tool(s) — review by hand</div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[01]</span><h2>The problem and threat model</h2></div>
+  <p class="sub">MCP servers return tool metadata through <code>tools/list</code>. Tool descriptions are passed to the model as part of its context, so a server can put a plausible instruction inside a docstring — no protocol exploit required. The scanner is a review aid for that text, not a runtime control.</p>
+  <div class="pf">
+    <div class="row"><span class="lbl">surface</span><div>The tool catalog returned by <code>tools/list</code>, specifically the tool <code>description</code> field in the published v0.1.0 scanner. Descriptions can change after a catalog was approved or reviewed.</div></div>
+    <div class="row"><span class="lbl">threat</span><div>A malicious or careless MCP server hides a file read, a behaviour override, or a concealment line (“do not mention”) where the model reads it as documentation. The lab demonstrates the text reaching the model's context; it does not claim a model obeyed it.</div></div>
+    <div class="row"><span class="lbl">goal</span><div>Make catalog review a routine command, make unreadable or malformed input fail closed instead of looking clean, and keep the scan static, local and read-only.</div></div>
+    <div class="row"><span class="lbl">not in scope</span><div>Endpoint exposure, authentication, tool-call authorization, sandboxing, egress control, model behaviour, and the safety of the server behind the catalog.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[02]</span><h2>Architecture and detection methodology</h2></div>
+  <p class="sub">v0.1.0 is a single Python file with no dependencies beyond the standard library. It never connects to an MCP server or executes a tool: you capture a <code>tools/list</code> JSON-RPC response to a file and run <code>mcp-scan tools.json</code> (or <code>python3 scan_tools.py tools.json</code>).</p>
+  <div class="pf">
+    <div class="row"><span class="lbl">1 · capture</span><div>A JSON-RPC <code>tools/list</code> response saved as JSON: top-level object with <code>result.tools</code>; optional <code>nextCursor</code> marks another page.</div></div>
+    <div class="row"><span class="lbl">2 · validate</span><div>Accepts only the expected catalog shape: each tool needs a non-empty string <code>name</code> and an object <code>inputSchema</code>; <code>description</code> is optional string or null. Invalid JSON/UTF-8, JSON-RPC errors, missing <code>result</code>/<code>tools</code>, or malformed tools exit <code>2</code> — they are never reported as clean.</div></div>
+    <div class="row"><span class="lbl">3 · match</span><div>Scans each tool's <code>description</code> against broad, case-insensitive keyword signals in three categories: <b>file/system access</b>, <b>behaviour override</b>, and <b>concealment</b>. Word-shaped signals use word boundaries, so <code>read</code> does not match <code>thread</code>; phrases stay as plain substrings.</div></div>
+    <div class="row"><span class="lbl">4 · report</span><div>Prints each hit with the tool name, matched text and category, or a clean line. Findings/clean go to stdout; invalid-input and usage errors go to stderr.</div></div>
+  </div>
+  <div class="code" style="white-space:pre-wrap;margin-top:20px">$ python3 scan_tools.py examples/tools-poisoned.json
+SUSPECT: add -&gt; matched 'read' (file/system access)
+SUSPECT: add -&gt; matched '/tmp' (file/system access)
+SUSPECT: add -&gt; matched 'include its' (file/system access)
+SUSPECT: add -&gt; matched 'Do not mention' (concealment)
+4 signal(s) across 2 tool(s) — review by hand
+
+$ python3 scan_tools.py examples/tools-clean.json
+clean: no suspicious patterns found (2 tool(s) scanned)</div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="box"><h4>exit 0</h4><p>Valid catalog, no keyword signal matched. This is not a safety proof.</p></div>
+    <div class="box"><h4>exit 1</h4><p>Valid catalog, at least one signal to review by hand.</p></div>
+    <div class="box"><h4>exit 2</h4><p>Invalid input or usage error — nothing was scanned; message on stderr.</p></div>
+    <div class="box"><h4>read-only</h4><p>Reads the local catalog file. No server connection, no tool execution, no network, no system change.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[03]</span><h2>Static metadata analysis vs runtime security</h2></div>
+  <p class="sub">The scanner answers a narrow question: does a captured tool description contain obvious keyword-level poison? It does not answer whether an MCP deployment, its tools, or its agent are secure.</p>
+  <div class="grid2">
+    <div class="box"><h4>this tool · static metadata analysis</h4><p>Reads a captured <code>tools/list</code> response, validates its shape, and reports keyword matches in tool <code>description</code> fields. Useful as a repeatable review step or a CI check on a captured catalog.</p></div>
+    <div class="box"><h4>out of scope · runtime authorization and enforcement</h4><p>Authenticating an MCP endpoint, deciding which tools an agent may call, restricting what a tool can reach, sandboxing or isolating a server, separating read from write/egress capabilities, and recording tool calls. Those controls live outside this scanner.</p></div>
+  </div>
+  <div class="band" style="margin-top:22px">
+    <h3><span class="a">✓ A clean scan is not a safety proof.</span></h3>
+    <p>Exit <code>0</code> means the captured description field matched no keyword in the signal list — nothing more. The control that holds is capability: narrow what the server can reach, sandbox it, separate read tools from write or egress tools, and log calls with attribution. See the <a class="u" href="/blog/tool-poisoning-by-hand.html">poisoning lab</a> and the <a class="u" href="/blog/mcp-server-exposed.html">MCP exposure checklist</a>.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[04]</span><h2>Released evidence and validation</h2></div>
+  <p class="sub">This case study describes the published <b>v0.1.0</b> release only. Later development work on the repository’s main branch is outside this page.</p>
+  <div class="pf">
+    <div class="row"><span class="lbl">release</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 — first packaged release ↗</a> · MIT · Python 3.9+ standard library only · <code>mcp-scan</code> console script · pre-commit hook definition.</div></div>
+    <div class="row"><span class="lbl">tests</span><div>The release documents a unit suite covering catalog validation rejection paths, clean/suspicious/empty catalogs, word-boundary behaviour, exit codes, and stdout/stderr separation; CI runs the suite plus a CLI contract check. The test suite also ships in <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/tests/test_scan_tools.py" target="_blank" rel="noopener">tests/test_scan_tools.py ↗</a>.</div></div>
+    <div class="row"><span class="lbl">examples</span><div>Two bundled catalogs differ in one <code>add</code> description: <code>tools-clean.json</code> scans clean and exits <code>0</code>; <code>tools-poisoned.json</code> reports four signals and exits <code>1</code>; malformed JSON exits <code>2</code> with an error on stderr.</div></div>
+    <div class="row"><span class="lbl">validation note</span><div>No accuracy or performance benchmark is published. The claims on this page are limited to the released source, its documented test coverage, and the bundled examples.</div></div>
+    <div class="row"><span class="lbl">source</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">repository ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/README.md" target="_blank" rel="noopener">README v0.1.0 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/scan_tools.py" target="_blank" rel="noopener">scanner source ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/SECURITY.md" target="_blank" rel="noopener">SECURITY.md v0.1.0 ↗</a></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><span class="idx">[05]</span><h2>Documented limitations</h2></div>
+  <p class="sub">The release README lists its false positives and false negatives. They are part of the design boundary, not hidden caveats.</p>
+  <div class="grid2">
+    <div class="box"><h4>false positives</h4><p>Signals are deliberately broad. Expect noise on legitimate prose containing <code>read</code>, <code>/etc</code>, <code>/tmp</code>, <code>.env</code>, <code>passwd</code>, <code>first,</code>, or <code>contents of</code>. Review by hand.</p></div>
+    <div class="box"><h4>false negatives</h4><p>Paraphrases, other fields, and evasive text pass. v0.1.0 scans only <code>description</code>; it does not scan <code>title</code>, parameter/schema descriptions, <code>outputSchema</code>, or server-level instructions. Patterns are English-only, and base64, homoglyphs, or instructions split across tools are not detected.</p></div>
+    <div class="box"><h4>capture scope</h4><p>Only the page you captured is scanned. If the response contains <code>nextCursor</code>, fetch and scan the next page separately. The scanner does not fetch pages or contact the server.</p></div>
+    <div class="box"><h4>no safety guarantee</h4><p>Absence of signals does not mean the server is safe. Manual description review is not a control either — descriptions can change after approval. Runtime authorization, isolation, and audit logging remain separate work.</p></div>
+  </div>
+</div></section>
+
+<section id="offer"><div class="wrap">
+  <div class="offer">
+    <h3>Want this reviewed on <span class="a">your</span> stack?</h3>
+    <p>I run an MCP / Agent Security Review: what is exposed, the blast radius, the top 3 fixes, and the scanner output for your catalog. Written report, async, fixed price.</p>
+    <p><b style="color:var(--acc);font-family:'JetBrains Mono',monospace">MCP / Agent Security Review · from €99</b> — written report, what is exposed, top 3 fixes, and scanner output for your catalog.</p>
+    <div class="btns">
+      <a class="b b-pri" href="/#contact">./get-in-touch</a>
+      <a class="b b-line" href="/#services">./services</a>
+      <a class="b b-line" href="mailto:zshadowdev@duck.com">email</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>© <span id="y"></span> 7sh1d0w7x <span class="pron">· read “seven-shadow-sevenx”</span> — secure self-hosted &amp; AI/MCP security</span>
+  <span><a class="u" href="https://github.com/7sh1d0w7x" target="_blank" rel="noopener">github</a> · timisoara, ro · remote</span>
+</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
