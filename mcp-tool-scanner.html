@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -121,14 +121,24 @@ clean: no suspicious patterns found (2 tool(s) scanned)</div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="shead"><span class="idx">[04]</span><h2>Released evidence and validation</h2></div>
-  <p class="sub">This case study describes the published <b>v0.1.0</b> release only. Later development work on the repository’s main branch is outside this page.</p>
+  <div class="shead"><span class="idx">[04]</span><h2>Evidence and validation</h2></div>
+  <p class="sub">The behaviour and release sections above describe the published <b>v0.1.0</b> release. Main-branch hardening is published source with separate CI verification below; it is not part of v0.1.0.</p>
   <div class="pf">
     <div class="row"><span class="lbl">release</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0 — first packaged release ↗</a> · MIT · Python 3.9+ standard library only · <code>mcp-scan</code> console script · pre-commit hook definition.</div></div>
     <div class="row"><span class="lbl">tests</span><div>The release documents a unit suite covering catalog validation rejection paths, clean/suspicious/empty catalogs, word-boundary behaviour, exit codes, and stdout/stderr separation; CI runs the suite plus a CLI contract check. The test suite also ships in <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/tests/test_scan_tools.py" target="_blank" rel="noopener">tests/test_scan_tools.py ↗</a>.</div></div>
     <div class="row"><span class="lbl">examples</span><div>Two bundled catalogs differ in one <code>add</code> description: <code>tools-clean.json</code> scans clean and exits <code>0</code>; <code>tools-poisoned.json</code> reports four signals and exits <code>1</code>; malformed JSON exits <code>2</code> with an error on stderr.</div></div>
     <div class="row"><span class="lbl">validation note</span><div>No accuracy or performance benchmark is published. The claims on this page are limited to the released source, its documented test coverage, and the bundled examples.</div></div>
     <div class="row"><span class="lbl">source</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner" target="_blank" rel="noopener">repository ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/README.md" target="_blank" rel="noopener">README v0.1.0 ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/scan_tools.py" target="_blank" rel="noopener">scanner source ↗</a> · <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/v0.1.0/SECURITY.md" target="_blank" rel="noopener">SECURITY.md v0.1.0 ↗</a></div></div>
+  </div>
+
+  <h3 id="main-verification" style="font-size:18px;margin-top:28px">Published main-branch verification (unreleased)</h3>
+  <p class="sub" style="margin-top:8px">Verified against GitHub on 2026-12-27. This is source on <code>main</code>, not a new release.</p>
+  <div class="pf">
+    <div class="row"><span class="lbl">main commit</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/commit/01cdb248b763689dffa9194cb20136a4dca28a5d" target="_blank" rel="noopener"><code>01cdb248b763689dffa9194cb20136a4dca28a5d</code> ↗</a> (2026-12-26). Includes composite Action input-order/install hardening, SHA-pinned least-privilege workflows, the release build/publish split and the release artifact verifier.</div></div>
+    <div class="row"><span class="lbl">CI run</span><div><a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/actions/runs/52163144978" target="_blank" rel="noopener">GitHub Actions run 52163144978 ↗</a> — <b>success</b>, 2026-12-27 (workflow <code>CI</code>, job <code>test</code>).</div></div>
+    <div class="row"><span class="lbl">tests</span><div><b>130 passed</b> on CPython 3.11.18, including Composite Action security tests, release artifact verifier tests, CLI exit-code contract checks and the Action smoke test against <code>examples/tools-clean.json</code>. See <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/01cdb248b763689dffa9194cb20136a4dca28a5d/tests/test_action.py" target="_blank" rel="noopener">tests/test_action.py ↗</a>, <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/01cdb248b763689dffa9194cb20136a4dca28a5d/tests/test_release_verification.py" target="_blank" rel="noopener">tests/test_release_verification.py ↗</a> and <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/01cdb248b763689dffa9194cb20136a4dca28a5d/scripts/verify_release_artifacts.py" target="_blank" rel="noopener">scripts/verify_release_artifacts.py ↗</a> at the verified commit.</div></div>
+    <div class="row"><span class="lbl">runtime</span><div>CPython <b>3.11.18</b> on GitHub-hosted <code>ubuntu-latest</code>; Python standard library only. Local development validation also passed on Python 3.14 and 3.15, but the published CI evidence is the 3.11.18 run.</div></div>
+    <div class="row"><span class="lbl">still unreleased</span><div>Latest release remains <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> (2026-11-09), unchanged. Explicit limitations: no new release; no publisher signing or attestation (checksums are integrity metadata only); no completed remote release workflow; existing v0.1.0 remains unchanged. Details: <a class="u" href="https://github.com/7sh1d0w7x/mcp-tool-scanner/blob/01cdb248b763689dffa9194cb20136a4dca28a5d/README.md" target="_blank" rel="noopener">README at verified commit ↗</a> · <a class="u" href="/evidence.html#source-ci">Evidence &amp; Trust Center</a>.</div></div>
   </div>
 </div></section>
 

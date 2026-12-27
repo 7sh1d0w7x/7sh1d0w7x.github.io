@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://7sh1d0w7x.github.io/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -94,8 +94,21 @@
   <p class="sub" style="margin-top:18px">A prebuilt <b>static (musl)</b> x86_64 binary is attached to the release, and it builds from source with cargo. Missing tools or permissions are reported as <code>Skip</code> with a reason, not as passes.</p>
 </div></section>
 
+<section id="evidence"><div class="wrap">
+  <div class="shead"><span class="idx">[03]</span><h2>Published evidence and verification</h2></div>
+  <p class="sub">Verified against GitHub on 2026-12-27. The published release remains <b>v0.2.2</b>; the commit below is source on <code>main</code>, validated by CI, not a new release.</p>
+  <div class="pf">
+    <div class="row"><span class="lbl">release</span><div><a class="u" href="https://github.com/7sh1d0w7x/state-witness/releases/tag/v0.2.2" target="_blank" rel="noopener">v0.2.2 ↗</a> (2026-11-09) — static <code>x86_64-linux-musl</code> binary and <code>.sha256</code>; unchanged. No new tag or release.</div></div>
+    <div class="row"><span class="lbl">main commit</span><div><a class="u" href="https://github.com/7sh1d0w7x/state-witness/commit/72f7179f2564e6b1ae7c4a14162b0620b4708524" target="_blank" rel="noopener"><code>72f7179f2564e6b1ae7c4a14162b0620b4708524</code> ↗</a> (2026-12-26). Includes hardened composite Action, SHA-pinned least-privilege CI/release workflows, release tag/binary version checks, the attestation pipeline and documentation.</div></div>
+    <div class="row"><span class="lbl">CI run</span><div><a class="u" href="https://github.com/7sh1d0w7x/state-witness/actions/runs/52163144869" target="_blank" rel="noopener">GitHub Actions run 52163144869 ↗</a> — <b>success</b>, 2026-12-27 (workflow <code>CI</code>, job <code>test</code>).</div></div>
+    <div class="row"><span class="lbl">tests</span><div><b>68 Rust tests</b> passed; <b>41 Action/workflow tests</b> passed with no skips, including the local-build Action smoke test. Fixture-based tests also cover release tag/version validation and fresh-binary version verification.</div></div>
+    <div class="row"><span class="lbl">binary &amp; runtime</span><div>Fresh local release build reported <code>state-witness 0.2.2</code>. Remote CI used stable Rust <code>rustc 1.101.0</code> on GitHub-hosted <code>ubuntu-latest</code> for <code>fmt</code>, <code>clippy</code>, tests and build. Rust MSRV 1.88 remains unverified.</div></div>
+    <div class="row"><span class="lbl">limitations</span><div>No new release; existing <a class="u" href="https://github.com/7sh1d0w7x/state-witness/releases/tag/v0.2.2" target="_blank" rel="noopener">v0.2.2</a> remains unchanged; consumer-side Action verification remains checksum-based; <b>SW-SUPPLY-003</b> is not implemented; remote release attestation has not been executed (no release workflow run for this commit); Rust MSRV 1.88 remains unverified. See <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/72f7179f2564e6b1ae7c4a14162b0620b4708524/README.md" target="_blank" rel="noopener">README at verified commit ↗</a>, <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/72f7179f2564e6b1ae7c4a14162b0620b4708524/action.yml" target="_blank" rel="noopener">action.yml ↗</a> and <a class="u" href="https://github.com/7sh1d0w7x/state-witness/blob/72f7179f2564e6b1ae7c4a14162b0620b4708524/tests/test_action.py" target="_blank" rel="noopener">tests/test_action.py ↗</a>.</div></div>
+  </div>
+</div></section>
+
 <section><div class="wrap">
-  <div class="shead"><span class="idx">[03]</span><h2>Why immutable hosts specifically</h2></div>
+  <div class="shead"><span class="idx">[04]</span><h2>Why immutable hosts specifically</h2></div>
   <p class="sub">Fedora Atomic, Bazzite, <code>bootc</code> / RHEL Image Mode and Universal Blue are the fastest-growing part of the Linux fleet — and the least audited. Tools that probe or remediate via <code>dnf</code> break on them. And because <code>/usr/etc</code> → <code>/etc</code> is a three-way merge, the “effective” file may not be where a scanner looks.</p>
   <p class="sub">state-witness treats the deployment as a first-class fact: which one you are on, whether it is signed, what <code>/etc</code> drift exists, and whether the enforced service state is consistent with it.</p>
 </div></section>
